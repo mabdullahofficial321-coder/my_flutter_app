@@ -87,6 +87,14 @@ class _DemoHomePageState extends State<DemoHomePage> {
     });
   }
 
+  void _clearTasks() {
+    setState(() {
+      for (final task in _tasks) {
+        task.completed = false;
+      }
+    });
+  }
+
   int get _completedCount => _tasks.where((t) => t.completed).length;
 
   @override
@@ -244,9 +252,26 @@ class _DemoHomePageState extends State<DemoHomePage> {
                               ),
                             ),
                           ),
+                        if (_completedCount > 0)
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: TextButton.icon(
+                              onPressed: _clearTasks,
+                              icon: const Icon(Icons.clear_all, size: 18),
+                              label: const Text('Clear all'),
+                            ),
+                          ),
                       ],
                     ),
                   ),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  'v1.0.0 • Built with Flutter & Material 3',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: colorScheme.onSurfaceVariant,
+                  ),
+                  textAlign: TextAlign.center,
                 ),
               ],
             ),
